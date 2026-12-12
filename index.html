@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>My Natura</title>
+
+  
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFFFF'/%3E%3Cpath d='M32 53C32 53 11 39.2 11 23.5C11 16.2 16.5 11 23.2 11C27.4 11 30.8 13.1 32 16.2C33.2 13.1 36.6 11 40.8 11C47.5 11 53 16.2 53 23.5C53 39.2 32 53 32 53Z' fill='none' stroke='%23F48120' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='32' y='36.5' text-anchor='middle' fill='%23F48120' font-family='Inter, sans-serif' font-size='19' font-weight='800'%3ES%3C/text%3E%3C/svg%3E">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Natura">
+  <meta name="theme-color" content="#F48120">
+
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180">
+  <link id="app-manifest" rel="manifest">
+
+  <link rel="stylesheet" href="css/style.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+</head>
+
+<body data-palette="natura" data-theme="light">
+
+
+  <section id="tela-onboarding" class="onboarding-fullscreen" aria-label="Boas-vindas para Sabrina">
+    <div class="onboarding-inner">
+      <div class="stepper-dots" id="onboarding-dots"></div>
+      <div id="onboarding-step-content"></div>
+      <div class="onboarding-actions">
+        <button id="onboarding-btn-voltar" type="button" class="btn-secondary" onclick="passoAnterior()">Pular</button>
+        <button id="onboarding-btn-avancar" type="button" class="btn-primary" onclick="proximoPasso()">Próximo</button>
+      </div>
+    </div>
+  </section>
+
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="app-header">
+    <div class="header-left">
+      <button class="icon-btn" onclick="toggleSidebar(true)" aria-label="Abrir Menu">
+        <i data-lucide="menu" size="20"></i>
+      </button>
+      <div>
+        <div class="my-natura-logo">
+          <svg viewBox="0 0 64 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 53C32 53 11 39.2 11 23.5C11 16.2 16.5 11 23.2 11C27.4 11 30.8 13.1 32 16.2C33.2 13.1 36.6 11 40.8 11C47.5 11 53 16.2 53 23.5C53 39.2 32 53 32 53Z" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="32" y="36.5" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="18.5" font-weight="800">S</text>
+          </svg>
+          <span class="my-natura-wordmark">
+            <span class="word-my">My</span>
+            <span class="word-natura">Natura</span>
+          </span>
+        </div>
+       
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="navegarPara('aba-configuracoes')" aria-label="Configurações">
+        <i data-lucide="settings" size="19"></i>
+      </button>
+    </div>
+  </header>
+
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+  <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Menu Principal">
+    <div>
+      <div class="sidebar-header">
+        <div>
+          <div class="my-natura-logo">
+            <svg viewBox="0 0 64 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 53C32 53 11 39.2 11 23.5C11 16.2 16.5 11 23.2 11C27.4 11 30.8 13.1 32 16.2C33.2 13.1 36.6 11 40.8 11C47.5 11 53 16.2 53 23.5C53 39.2 32 53 32 53Z" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="32" y="36.5" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="18.5" font-weight="800">S</text>
+            </svg>
+            <span class="my-natura-wordmark">
+              <span class="word-my">My</span>
+              <span class="word-natura">Natura</span>
+            </span>
+          </div>
+    
+        </div>
+        <button class="icon-btn" onclick="toggleSidebar(false)" aria-label="Fechar Menu">
+          <i data-lucide="x" size="18"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Navegação</div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-target="aba-estoque" onclick="navegarPara('aba-estoque')">
+          <i data-lucide="package" size="20"></i>
+          <span>Meu Estoque</span>
+        </button>
+        <button class="sidebar-link" data-target="aba-consulta" onclick="navegarPara('aba-consulta')">
+          <i data-lucide="search" size="20"></i>
+          <span>Consultar Site</span>
+        </button>
+        <button class="sidebar-link" data-target="aba-vendas" onclick="navegarPara('aba-vendas')">
+          <i data-lucide="shopping-bag" size="20"></i>
+          <span>Controle de Vendas</span>
+        </button>
+        <button class="sidebar-link" data-target="aba-configuracoes" onclick="navegarPara('aba-configuracoes')">
+          <i data-lucide="settings" size="20"></i>
+          <span>Configurações</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">Atalhos Externos</div>
+      <nav class="sidebar-nav">
+        <a href="https://www.natura.com.br" target="_blank" class="sidebar-link" style="text-decoration: none;">
+          <i data-lucide="external-link" size="20"></i>
+          <span>Loja Oficial My Natura</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <button id="btn-abrir-instrucoes" class="btn-pwa-sidebar" onclick="toggleSidebar(false); abrirModalIOS();">
+        <i data-lucide="smartphone" size="18"></i>
+        <span>Colocar na Tela do iPhone</span>
+      </button>
+    </div>
+  </aside>
+
+
+  <div class="app-container">
+
+    
+    <main id="aba-estoque" class="view-section active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <i data-lucide="boxes" size="15"></i>
+            <span>O que tem guardado</span>
+          </div>
+          <div class="kpi-value" id="kpi-total-itens">0 un.</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-label">
+            <i data-lucide="trending-up" size="15"></i>
+            <span>Seu lucro previsto</span>
+          </div>
+          <div class="kpi-value" id="kpi-lucro-total">R$ 0,00</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i data-lucide="plus-circle" size="19"></i>
+            <span>Anotar Produto Novo</span>
+          </h2>
+        </div>
+        <form id="produto-form" class="form-grid">
+          <div class="input-wrapper">
+            <label class="input-label" for="nome">Qual é o produto?</label>
+            <input type="text" id="nome" class="input-field" placeholder="Ex: Kaiak 100ml" required>
+          </div>
+          <div class="form-row-3">
+            <div class="input-wrapper">
+              <label class="input-label" for="quantidade">Qtd. <span class="optional-tag">(opc.)</span></label>
+              <input type="number" id="quantidade" class="input-field" placeholder="1" min="1">
+            </div>
+            <div class="input-wrapper">
+              <label class="input-label" for="precoPago">Pagou <span class="optional-tag">(opc.)</span></label>
+              <input type="number" id="precoPago" class="input-field" placeholder="0,00" step="0.01">
+            </div>
+            <div class="input-wrapper">
+              <label class="input-label" for="precoVenda">Vai vender (R$)</label>
+              <input type="number" id="precoVenda" class="input-field" placeholder="0,00" step="0.01" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">
+            <i data-lucide="check" size="19"></i>
+            <span>Guardar no Estoque</span>
+          </button>
+        </form>
+      </section>
+
+      <div class="search-bar">
+        <i data-lucide="search" size="18"></i>
+        <input type="text" id="busca" class="input-field" placeholder="Procurar um produto no seu estoque...">
+      </div>
+
+      <section id="lista-estoque" class="items-list"></section>
+    </main>
+
+  
+    <main id="aba-consulta" class="view-section">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i data-lucide="globe" size="19"></i>
+            <span>Espiar Preço no Site</span>
+          </h2>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.5;">
+          Digite o nome ou código do produto para ver rapidinho como tá no site da Natura, sem perder a mão do seu controle.
+        </p>
+
+        <form id="consulta-form" class="form-grid">
+          <div class="input-wrapper">
+            <input type="text" id="termo-consulta" class="input-field" placeholder="Ex: Essencial Oud, Ekos ou código..." required>
+          </div>
+          <button type="submit" class="btn-primary">
+            <i data-lucide="search" size="18"></i>
+            <span>Buscar no Site</span>
+          </button>
+        </form>
+
+        <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 0.86rem; font-weight: 700; color: var(--text-secondary);">O que você buscou por último</span>
+            <i data-lucide="history" size="16" style="color: var(--text-muted);"></i>
+          </div>
+          <div id="lista-historico" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+
+ 
+    <main id="aba-vendas" class="view-section">
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">
+            <i data-lucide="banknote" size="15"></i>
+            <span>Ainda vai entrar</span>
+          </div>
+          <div class="kpi-value" id="valor-total-vendas">R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <i data-lucide="shopping-bag" size="15"></i>
+            <span>Vendas anotadas</span>
+          </div>
+          <div class="kpi-value" id="kpi-clientes-vendas">0</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i data-lucide="plus-square" size="19"></i>
+            <span>Anotar Venda</span>
+          </h2>
+        </div>
+
+        <form id="vendas-form" class="form-grid">
+          <div class="form-row">
+            <div class="input-wrapper">
+              <label class="input-label" for="cliente-nome">Pra quem vendeu</label>
+              <input type="text" id="cliente-nome" class="input-field" placeholder="Ex: Maria Silva" required>
+            </div>
+            <div class="input-wrapper">
+              <label class="input-label" for="cliente-telefone">WhatsApp</label>
+              <input type="tel" id="cliente-telefone" class="input-field" placeholder="11999998888" required>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label" for="cliente-produto">O que você vendeu</label>
+            <input type="text" id="cliente-produto" class="input-field" placeholder="Ex: 1 Kaiak 100ml + 1 Hidratante" required>
+          </div>
+
+          <div class="form-row">
+            <div class="input-wrapper">
+              <label class="input-label" for="cliente-valor">Valor Total (R$)</label>
+              <input type="number" id="cliente-valor" class="input-field" placeholder="0,00" step="0.01" required>
+            </div>
+            <div class="input-wrapper">
+              <label class="input-label" for="cliente-parcelas">Parcelas</label>
+              <select id="cliente-parcelas" class="input-field" required>
+                <option value="1" selected>1x (À vista)</option>
+                <option value="2">2x</option>
+                <option value="3">3x</option>
+                <option value="4">4x</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-wrapper">
+              <label class="input-label" for="cliente-data">1ª Data Combinada</label>
+              <input type="date" id="cliente-data" class="input-field" required>
+            </div>
+            <div class="input-wrapper">
+              <label class="input-label" for="cliente-obs">Lembrete extra <span class="optional-tag">(opc.)</span></label>
+              <input type="text" id="cliente-obs" class="input-field" placeholder="Ex: Paga todo dia 5">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <i data-lucide="check-circle" size="19"></i>
+            <span>Salvar essa Venda</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="lista-vendas-cards" class="items-list"></section>
+    </main>
+
+  
+    <main id="aba-configuracoes" class="view-section">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i data-lucide="sliders-horizontal" size="19"></i>
+            <span>Deixar do Seu Jeito</span>
+          </h2>
+        </div>
+
+        <div class="settings-group">
+          <div>
+            <div class="settings-block-title">
+              <i data-lucide="eye" size="16" style="color: var(--primary);"></i>
+              <span>Olha como vai ficar antes de salvar</span>
+            </div>
+            <div id="config-preview-area"></div>
+          </div>
+
+          <div>
+            <div class="settings-block-title">
+              <i data-lucide="palette" size="16" style="color: var(--primary);"></i>
+              <span>Escolha a cor que você mais gosta</span>
+            </div>
+            <div id="config-palette-area"></div>
+          </div>
+
+          <div>
+            <div class="settings-block-title">
+              <i data-lucide="sun-moon" size="16" style="color: var(--primary);"></i>
+              <span>Jeito da tela</span>
+            </div>
+            <div class="segment-grid-3" id="config-theme-grid"></div>
+          </div>
+
+          <div class="config-actions-stack">
+            <button type="button" class="btn-primary" onclick="salvarAlteracoesConfiguracoes()">
+              <i data-lucide="save" size="18"></i>
+              <span>Salvar alteração</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetarCoresPadrao()">
+              <i data-lucide="rotate-ccw" size="17"></i>
+              <span>Resetar para as cores padrão</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+
+  <nav class="bottom-nav" aria-label="Navegação Inferior">
+    <button class="bottom-nav-btn active" data-target="aba-estoque" onclick="navegarPara('aba-estoque')">
+      <div class="nav-pill"><i data-lucide="package" size="20"></i></div>
+      <span>Estoque</span>
+    </button>
+    <button class="bottom-nav-btn" data-target="aba-consulta" onclick="navegarPara('aba-consulta')">
+      <div class="nav-pill"><i data-lucide="search" size="20"></i></div>
+      <span>Consultar</span>
+    </button>
+    <button class="bottom-nav-btn" data-target="aba-vendas" onclick="navegarPara('aba-vendas')">
+      <div class="nav-pill"><i data-lucide="shopping-bag" size="20"></i></div>
+      <span>Vendas</span>
+    </button>
+  </nav>
+
+
+  <div id="modal-detalhes-venda" class="modal-overlay" onclick="fecharDetalhesVenda()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <h3 style="margin-bottom: 0;">
+          <i data-lucide="file-text" size="20" style="color: var(--primary);"></i>
+          <span>Detalhes da Venda</span>
+        </h3>
+        <button class="icon-btn" style="width: 34px; height: 34px;" onclick="fecharDetalhesVenda()" aria-label="Fechar">
+          <i data-lucide="x" size="16"></i>
+        </button>
+      </div>
+      <div id="detalhes-venda-conteudo" class="detail-list"></div>
+      <div style="margin-top: 16px;">
+        <button class="btn-primary" onclick="fecharDetalhesVenda()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="modal-ios" class="modal-overlay" onclick="fecharModalIOS()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3>
+        <i data-lucide="smartphone" size="20" style="color: var(--primary);"></i>
+        <span>Colocar na Tela do Seu iPhone</span>
+      </h3>
+      <ol>
+        <li>Abra este link no <strong>Safari</strong>.</li>
+        <li>Toque no botão de <strong>Compartilhar</strong> lá embaixo.</li>
+        <li>Desça um pouquinho e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
+        <li>Toque em <strong>"Adicionar"</strong> lá em cima e pronto!</li>
+      </ol>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px;">
+        Depois disso, vai ficar com ícone igualzinho a um app na sua tela inicial.
+      </p>
+      <button class="btn-primary" onclick="fecharModalIOS()">Beleza, entendi!</button>
+    </div>
+  </div>
+
+
+  <div id="modal-confirm" class="modal-overlay" onclick="fecharConfirmacao()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3>
+        <i data-lucide="alert-circle" size="20" style="color: var(--primary);"></i>
+        <span id="confirm-titulo">Tem certeza?</span>
+      </h3>
+      <p id="confirm-mensagem" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5;"></p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="fecharConfirmacao()">Deixa quieto</button>
+        <button id="confirm-btn-ok" class="btn-primary">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
